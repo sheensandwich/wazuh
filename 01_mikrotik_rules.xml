@@ -14,6 +14,13 @@
     <description>MikroTik events grouped.</description>
   </rule>
 
+<!-- Ignore MikroTik events from &lt;REPLACE WITH SCANNER IP&gt; -->
+<rule id="110001" level="0">
+  <if_sid>110000</if_sid>
+  <match>10\.0\.0\.22</match>
+  <description>Ignore MikroTik events from scanner &lt;REPLACE WITH SCANNER IP&gt;</description>
+</rule>
+
 
 <!-- ======================================================== -->
 <!-- 0. Outbound Safe Traffic Whitelists                      -->
@@ -37,6 +44,13 @@
   <if_sid>110000</if_sid>
   <match>port_scanners</match>
   <description>MikroTik: CRITICAL ALERT - Port Scan detected on interface</description>
+</rule>
+
+<!-- Ignore MikroTik events from &lt;REPLACE WITH SCANNER IP&gt; -->
+<rule id="110051" level="0">
+  <if_sid>110050</if_sid>
+  <regex>, 10\.0\.0\.22:|, 10\.0\.0\.22-</regex>
+  <description>Ignore MikroTik events from scanner &lt;REPLACE WITH SCANNER IP&gt;</description>
 </rule>
 
   <!-- ======================================================== -->
@@ -95,14 +109,7 @@
   <!-- 3. Network Scans & Vulnerability Scanners (CRITICAL)     -->
   <!-- ======================================================== -->
 
-  <!-- External WAN Port Scan Detection -->
-  <rule id="110050" level="13">
-    <if_sid>110000</if_sid>
-    <match>port_scanners</match>
-    <description>MikroTik: CRITICAL ALERT - Port Scan detected on interface</description>
-  </rule>
-
-  <!-- Internal LAN Port Scan Detection (Log Only) -->
+  <!-- Internal LAN Port Scan Detection (hangs off 110000 so it can actually be reached) -->
   <rule id="110053" level="15">
     <if_sid>110000</if_sid>
     <match>internal_portscan</match>
@@ -118,7 +125,7 @@
   </rule>
 
   <!-- Wazuh SIEM Level Correlation: Multiple firewall drops from same source IP -->
-  <rule id="110051" level="15" frequency="5" timeframe="30">
+  <rule id="110056" level="15" frequency="5" timeframe="30">
     <if_matched_sid>110012</if_matched_sid>
     <same_source_ip />
     <description>MikroTik: CRITICAL ALERT - SIEM Correlation: Vertical network port scan detected (5+ drops in 30s).</description>

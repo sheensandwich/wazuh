@@ -1,0 +1,34 @@
+<!-- /var/ossec/etc/rules/z_nessus_allowlist_rules.xml -->
+<!-- Suppresses alerts caused by the authorized Nessus scanner at 10.0.0.20. -->
+<!-- The z_ prefix loads this file after 01_mikrotik_rules.xml and local_rules.xml, which hold the parent rules. -->
+
+<group name="nessus_allowlist,">
+
+  <!-- MikroTik: plain login failure for the nessus account, e.g.
+       "MikroTik login failure for user nessus from 10.0.0.20 via ssh" -->
+  <rule id="100013" level="0">
+    <if_sid>110003</if_sid>
+    <regex>login failure for user nessus from 10\.0\.0\.20 via</regex>
+    <description>Ignore MikroTik login failures for the nessus account from the authorized scanner 10.0.0.20</description>
+  </rule>
+
+  <!-- SSH PAM authentication failures from the scanner. One rule per host, no overlap. -->
+  <!-- e.g. "prx sshd[4134319]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.0.20" -->
+  <rule id="100014" level="0">
+    <if_sid>100022</if_sid>
+    <hostname>prx</hostname>
+    <program_name>sshd</program_name>
+    <srcip>10.0.0.20</srcip>
+    <description>Ignore SSH authentication failures on prx from the authorized scanner 10.0.0.20</description>
+  </rule>
+
+  <!-- e.g. "ss-wz-025 sshd[1104757]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.0.0.20" -->
+  <rule id="100015" level="0">
+    <if_sid>100022</if_sid>
+    <hostname>ss-wz-025</hostname>
+    <program_name>sshd</program_name>
+    <srcip>10.0.0.20</srcip>
+    <description>Ignore SSH authentication failures on ss-wz-025 from the authorized scanner 10.0.0.20</description>
+  </rule>
+
+</group>
