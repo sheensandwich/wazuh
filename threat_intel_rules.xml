@@ -1,0 +1,14 @@
+<group name="threat_intel,">
+<rule id="101010" level="12">
+<if_sid>100011</if_sid>
+<list field="dstip" lookup="address_match_key">etc/lists/malicious-ioc/malicious-ip</list>
+<description>Threat intel: internal host connected out to known-malicious IP $(dstip) from $(srcip).</description>
+<group>ioc_match,</group>
+</rule>
+<rule id="101011" level="14">
+<if_sid>5715</if_sid>
+<list field="srcip" lookup="address_match_key">etc/lists/malicious-ioc/malicious-ip</list>
+<description>Threat intel: successful SSH login from known-malicious IP $(srcip).</description>
+<group>ioc_match,authentication_success,</group>
+</rule>
+</group>

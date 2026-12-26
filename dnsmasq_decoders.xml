@@ -1,0 +1,8 @@
+<decoder name="dnsmasq-query">
+  <prematch>query\p\w+\p \S+ from \S+$</prematch>
+</decoder>
+<decoder name="dnsmasq-query-fields">
+  <parent>dnsmasq-query</parent>
+  <regex>query\p(\w+)\p (\S+) from (\S+)$</regex>
+  <order>dns_type,dns_qname,srcip</order>
+</decoder>

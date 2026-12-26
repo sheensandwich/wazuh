@@ -1,0 +1,6 @@
+<group name="dns,dnsmasq,">
+<rule id="101020" level="0">
+<decoded_as>dnsmasq-query</decoded_as>
+<description>dnsmasq: DNS query.</description>
+</rule>
+</group>
