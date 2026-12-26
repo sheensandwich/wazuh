@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh Wazuh malicious-ip CDB list from free threat feeds
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/update-ioc-lists.sh
