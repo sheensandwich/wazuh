@@ -3,4 +3,10 @@
 <decoded_as>dnsmasq-query</decoded_as>
 <description>dnsmasq: DNS query.</description>
 </rule>
+<rule id="101021" level="12">
+<if_sid>101020</if_sid>
+<list field="dns_qname" lookup="match_key">etc/lists/malicious-ioc/malicious-domains</list>
+<description>Threat intel: DNS query for known-malicious domain $(dns_qname) from $(srcip).</description>
+<group>ioc_match,</group>
+</rule>
 </group>
