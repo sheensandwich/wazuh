@@ -1,0 +1,9 @@
+<group name="windows,local,">
+<rule id="101000" level="0">
+<if_sid>60110</if_sid>
+<field name="win.eventdata.subjectUserSid">^S-1-5-18$</field>
+<field name="win.eventdata.targetUserName">^shane$</field>
+<field name="win.eventdata.displayName">\.+</field>
+<description>Ignore SYSTEM display-name refresh on local account shane (routine MSA sync).</description>
+</rule>
+</group>

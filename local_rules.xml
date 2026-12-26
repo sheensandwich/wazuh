@@ -213,7 +213,7 @@
   </rule>
 
   <!-- RULE FOR NEW CON -->
-<rule id="100011" level="3">
+<rule id="100011" level="0">
   <decoded_as>mikrotik-firewall</decoded_as>
   <description>MikroTik Outgoing Network Connection Detected</description>
 </rule>

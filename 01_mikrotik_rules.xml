@@ -2,7 +2,7 @@
 <group name="mikrotik_group,">
 
   <!-- Temporary Broad Catch-All Rule for Testing -->
-  <rule id="110099" level="3">
+  <rule id="110099" level="0">
     <category>syslog</category>
     <match>10.0.0.1</match>
     <description>Raw MikroTik Syslog Stream (IP Match)</description>
@@ -27,7 +27,7 @@
 <!-- ======================================================== -->
   <!-- Exclude regular outbound HTTPS (443) from being flagged as a scan -->
   <!-- FIXED: Uses strict text regex matching directly on the raw log string to bypass decoder order crashes -->
-  <rule id="110201" level="3">
+  <rule id="110201" level="0">
     <if_sid>110099</if_sid>
     <regex>:\d+->\d+.\d+.\d+.\d+:443</regex>
     <description>MikroTik: Regular Outbound HTTPS Traffic (Muted from Port Scan Group).</description>

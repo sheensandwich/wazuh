@@ -1,0 +1,5 @@
+<group name="syslog,pam,sudo,">
+<rule id="5501" level="0" overwrite="yes"><if_sid>5500</if_sid><match>session opened for user </match><description>PAM: Login session opened.</description><group>authentication_success,pam,syslog,</group></rule>
+<rule id="5502" level="0" overwrite="yes"><if_sid>5500</if_sid><match>session closed for user </match><description>PAM: Login session closed.</description><group>pam,syslog,</group></rule>
+<rule id="5402" level="0" overwrite="yes"><if_sid>5400</if_sid><regex> ; USER=root ; COMMAND=| ; USER=root ; TSID=\S+ ; COMMAND=</regex><description>Successful sudo to ROOT executed.</description><group>syslog,sudo,</group></rule>
+</group>
