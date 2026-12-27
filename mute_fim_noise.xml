@@ -1,0 +1,22 @@
+<!-- FIM noise (parent 550 = file modified). Level 0 children; content, size, permission and mtime changes still alert.
+     101050: inode-only change on system binary directories. The macOS agent reports the same inode flip for every /sbin file at every
+             scan (old inode -2147483648, new 1152921500312496896, same sha256), 1456 alerts in 7 days.
+     101051: CUPS rewrites its own config files.
+     101052: GRUB rewrites grubenv (mtime only). -->
+<group name="syscheck,">
+<rule id="101050" level="0">
+<if_sid>550</if_sid>
+<regex type="pcre2">^File '/(?:sbin|bin|usr/sbin|usr/bin|usr/libexec)/[^']+' modified\nMode: [a-z]+\nChanged attributes: inode\n</regex>
+<description>FIM: inode-only change on a system binary, ignored.</description>
+</rule>
+<rule id="101051" level="0">
+<if_sid>550</if_sid>
+<regex type="pcre2">^File '/etc/cups/</regex>
+<description>FIM: CUPS rewrote its own config, ignored.</description>
+</rule>
+<rule id="101052" level="0">
+<if_sid>550</if_sid>
+<regex type="pcre2">^File '/boot/grub/grubenv' modified\nMode: [a-z]+\nChanged attributes: mtime\n</regex>
+<description>FIM: GRUB rewrote grubenv (mtime only), ignored.</description>
+</rule>
+</group>
