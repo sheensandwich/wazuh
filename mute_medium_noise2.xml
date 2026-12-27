@@ -1,0 +1,52 @@
+<!-- Medium-alert noise, part 2. Children only: the original rule IDs stay untouched.
+     101066: Docker veth/bridge interfaces entering promiscuous mode (5104).
+     101067-101069: Nessus scanner 10.0.0.20 tripping sshd non-existent user (5712) and web scan rules (31151, 31153).
+     101070: Windows SessionEnv 6003 notification after boot (60776).
+     101071: Windows PerfNet and VSS application errors (60602).
+     101072/101073: vulnerability detector Medium (23504) and High (23505) drop to level 3; Critical (23506, level 13) still alerts. -->
+<group name="local,">
+<rule id="101066" level="0">
+<if_sid>5104</if_sid>
+<regex type="pcre2">device (?:veth\S*|br-\S+|docker0) entered promiscuous mode</regex>
+<description>Docker veth/bridge interface entered promiscuous mode (expected), ignored.</description>
+</rule>
+<rule id="101067" level="0">
+<if_sid>5712</if_sid>
+<srcip>10.0.0.20</srcip>
+<description>sshd non-existent user attempts from the authorized scanner 10.0.0.20, ignored.</description>
+</rule>
+<rule id="101068" level="0">
+<if_sid>31151</if_sid>
+<srcip>10.0.0.20</srcip>
+<description>Web 400 errors from the authorized scanner 10.0.0.20, ignored.</description>
+</rule>
+<rule id="101069" level="0">
+<if_sid>31153</if_sid>
+<srcip>10.0.0.20</srcip>
+<description>Web attack probes from the authorized scanner 10.0.0.20, ignored.</description>
+</rule>
+<rule id="101070" level="0">
+<if_sid>60776</if_sid>
+<field name="win.system.eventID">^6003$</field>
+<description>Windows SessionEnv unavailable at notification (6003), ignored.</description>
+</rule>
+<rule id="101071" level="0">
+<if_sid>60602</if_sid>
+<field name="win.system.providerName" type="pcre2">^(?:Microsoft-Windows-PerfNet|VSS)$</field>
+<description>Windows PerfNet/VSS application error (routine), ignored.</description>
+</rule>
+<rule id="101072" level="3">
+<if_sid>23504</if_sid>
+<field name="vulnerability.status">^Active$</field>
+<options>no_full_log</options>
+<description>$(vulnerability.cve) affects $(vulnerability.package.name)</description>
+<group>vulnerability-detector,</group>
+</rule>
+<rule id="101073" level="3">
+<if_sid>23505</if_sid>
+<field name="vulnerability.status">^Active$</field>
+<options>no_full_log</options>
+<description>$(vulnerability.cve) affects $(vulnerability.package.name)</description>
+<group>vulnerability-detector,</group>
+</rule>
+</group>
