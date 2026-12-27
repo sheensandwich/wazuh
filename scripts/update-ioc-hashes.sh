@@ -14,7 +14,7 @@ K=$(cat "$KEYFILE")
 curl -fsS -m 120 --retry 2 -o "$tmp/raw" "https://mb-api.abuse.ch/v2/files/exports/$K/recent.csv" 2>"$tmp/err" \
   || { log "ABORT hashes: download failed ($(sed 's#exports/[^/]*/#exports/KEY/#' "$tmp/err" | head -c 120))"; exit 1; }
 # column 2 = sha256_hash (quoted); keep 64-hex values only
-grep -v '^#' "$tmp/raw" | cut -d, -f2 | tr -d '"' | tr A-F a-f | grep -E '^[0-9a-f]{64}$' > "$tmp/feed" || true
+grep -v '^#' "$tmp/raw" | cut -d, -f2 | tr -d '" \r' | tr A-F a-f | grep -E '^[0-9a-f]{64}$' > "$tmp/feed" || true
 n=$(wc -l < "$tmp/feed")
 if [ "$n" -lt "$MIN" ]; then log "ABORT hashes: feed has $n entries (minimum $MIN); list not changed"; exit 1; fi
 touch "$tmp/old"; [ -f "$T" ] && sed 's/:$//' "$T" > "$tmp/old"
