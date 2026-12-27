@@ -1,19 +1,13 @@
 <!-- Proxmox VE web logins. Source: /var/log/pveproxy/access.log on prx (collected via the shared agent.conf).
      Line: ::ffff:10.0.0.50 - - [27/12/2026:12:46:27 -0800] "POST /api2/json/access/ticket HTTP/1.1" 200 693
-     Every successful ticket request alerts with the source IP as the first field of full_log.
-     10.0.0.109 also renews its ticket every 15 minutes (same request as a login), so it alerts at level 5, not 15.
-     To treat another IP like 10.0.0.109, add it to both IP alternations, e.g. (?:10\.0\.0\.109|10\.0\.0\.176). -->
+     Every successful ticket request alerts at level 15 with the source IP as the first field of full_log.
+     10.0.0.109 renews its ticket every 15 minutes with the same request, so it alerts every 15 minutes too.
+     Child of 31108: the web-accesslog decoder matches this line and 31108 (level 0) wins otherwise. -->
 <group name="proxmox-ve,authentication_success,">
 <rule id="101041" level="15">
-<regex type="pcre2">^(?!::ffff:(?:10\.0\.0\.109) )\S+ - \S+ \[[^\]]+\] "POST /api2/json/access/ticket HTTP/[\d.]+" 200 </regex>
-<description>Proxmox VE web login from an unexpected source (source IP is the first field of full_log).</description>
-<mitre>
-<id>T1078</id>
-</mitre>
-</rule>
-<rule id="101042" level="5">
-<regex type="pcre2">^::ffff:(?:10\.0\.0\.109) - \S+ \[[^\]]+\] "POST /api2/json/access/ticket HTTP/[\d.]+" 200 </regex>
-<description>Proxmox VE web login or ticket renewal from 10.0.0.109 (source IP is the first field of full_log).</description>
+<if_sid>31108</if_sid>
+<regex type="pcre2">^\S+ - \S+ \[[^\]]+\] "POST /api2/json/access/ticket HTTP/[\d.]+" 200 </regex>
+<description>Proxmox VE web login (source IP is the first field of full_log).</description>
 <mitre>
 <id>T1078</id>
 </mitre>
