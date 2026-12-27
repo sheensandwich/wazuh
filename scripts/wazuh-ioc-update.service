@@ -6,4 +6,4 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 ExecStart=/usr/local/sbin/update-ioc-lists.sh
-ExecStartPost=/var/ossec/bin/wazuh-control reload
+ExecStartPost=/usr/bin/systemctl restart wazuh-manager.service
