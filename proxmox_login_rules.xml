@@ -1,7 +1,7 @@
 <group name="proxmox-ve,authentication_success,">
 <rule id="101040" level="15">
 <if_sid>87203</if_sid>
-<description>Proxmox VE login succeeded for $(dstuser) on $(agent.name).</description>
+<description>Proxmox VE login succeeded for $(dstuser).</description>
 <mitre>
 <id>T1078</id>
 </mitre>
