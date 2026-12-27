@@ -1,11 +1,19 @@
 <!-- Proxmox VE web logins. Source: /var/log/pveproxy/access.log on prx (collected via the shared agent.conf).
      Line: ::ffff:10.0.0.50 - - [27/12/2026:12:46:27 -0800] "POST /api2/json/access/ticket HTTP/1.1" 200 693
-     10.0.0.109 renews its login ticket every 15 minutes (same request as a login), so it is excluded.
-     To exclude another IP, add it to the (?!...) alternation, e.g. (?:10\.0\.0\.109|10\.0\.0\.176). -->
+     Every successful ticket request alerts with the source IP as the first field of full_log.
+     10.0.0.109 also renews its ticket every 15 minutes (same request as a login), so it alerts at level 5, not 15.
+     To treat another IP like 10.0.0.109, add it to both IP alternations, e.g. (?:10\.0\.0\.109|10\.0\.0\.176). -->
 <group name="proxmox-ve,authentication_success,">
 <rule id="101041" level="15">
 <regex type="pcre2">^(?!::ffff:(?:10\.0\.0\.109) )\S+ - \S+ \[[^\]]+\] "POST /api2/json/access/ticket HTTP/[\d.]+" 200 </regex>
-<description>Proxmox VE web login from a source other than 10.0.0.109 (source IP is the first field of full_log).</description>
+<description>Proxmox VE web login from an unexpected source (source IP is the first field of full_log).</description>
+<mitre>
+<id>T1078</id>
+</mitre>
+</rule>
+<rule id="101042" level="5">
+<regex type="pcre2">^::ffff:(?:10\.0\.0\.109) - \S+ \[[^\]]+\] "POST /api2/json/access/ticket HTTP/[\d.]+" 200 </regex>
+<description>Proxmox VE web login or ticket renewal from 10.0.0.109 (source IP is the first field of full_log).</description>
 <mitre>
 <id>T1078</id>
 </mitre>
