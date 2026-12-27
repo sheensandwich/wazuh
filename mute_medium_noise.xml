@@ -1,0 +1,42 @@
+<!-- Medium-alert noise (level 7). Children only: the original rule IDs stay untouched.
+     101060/101061: rootcheck (510) false positives.
+       - Debian: generic "trojan" signature fires on chsh/chfn/passwd on every scan (agents 011, 013, 014, 016). Binary integrity is covered by FIM.
+       - macOS: Pace/Avid licensing directory reports a link-count mismatch.
+     101062/101063: SCA failed-check and low-score summary alerts drop to level 3 (still logged; new agents flood ~200 of them on their first scan).
+     101064/101065: dpkg "installed" and "half-configured" drop to level 3 (routine apt activity; still logged). -->
+<group name="rootcheck,sca,dpkg,">
+<rule id="101060" level="0">
+<if_sid>510</if_sid>
+<regex type="pcre2">^Trojaned version of file '/(?:usr/)?bin/(?:chsh|chfn|passwd)' detected\. Signature used: .*\(Generic\)\.$</regex>
+<description>Rootcheck: generic trojan signature on chsh/chfn/passwd (known false positive), ignored.</description>
+</rule>
+<rule id="101061" level="0">
+<if_sid>510</if_sid>
+<regex type="pcre2">^Files hidden inside directory '/var/tmp/com\.paceap\.eden\.licensed'</regex>
+<description>Rootcheck: Pace licensing directory link-count mismatch (known false positive), ignored.</description>
+</rule>
+<rule id="101062" level="3">
+<if_sid>19007</if_sid>
+<field name="sca.check.result">^failed</field>
+<description>$(sca.policy): $(sca.check.title)</description>
+<group>sca,</group>
+</rule>
+<rule id="101063" level="3">
+<if_sid>19004</if_sid>
+<field name="sca.score">.</field>
+<description>SCA summary: $(sca.policy): Score less than 50% ($(sca.score))</description>
+<group>sca,</group>
+</rule>
+<rule id="101064" level="3">
+<if_sid>2902</if_sid>
+<regex type="pcre2">.</regex>
+<description>New dpkg (Debian Package) installed.</description>
+<group>config_changed,syslog,dpkg,</group>
+</rule>
+<rule id="101065" level="3">
+<if_sid>2904</if_sid>
+<regex type="pcre2">.</regex>
+<description>Dpkg (Debian Package) half configured.</description>
+<group>config_changed,syslog,dpkg,</group>
+</rule>
+</group>
