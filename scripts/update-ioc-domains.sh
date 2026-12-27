@@ -11,6 +11,8 @@ grep -vE "^#|^$" "$tmp/raw" | tr A-Z a-z | grep -E "^[a-z0-9._-]+[.][a-z0-9-]+$"
 n=$(wc -l < "$tmp/feed")
 if [ "$n" -lt 5000 ]; then logger -t wazuh-ioc-update "ABORT domains: feed has $n entries"; exit 1; fi
 { cat "$tmp/feed"; sed "s/:\$//" "$C"; } | sort -u | awk "{print \$0 \":\"}" > "$tmp/new"
+m=$(wc -l < "$tmp/new")
+if [ "$m" -gt 100000 ]; then logger -t wazuh-ioc-update "ABORT domains: merged list has $m entries (maximum 100000); list not changed"; exit 1; fi
 cp -p "$T" "$T.prev"
 chown --reference="$T" "$tmp/new"; chmod --reference="$T" "$tmp/new"
 mv "$tmp/new" "$T"

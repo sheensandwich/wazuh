@@ -8,6 +8,7 @@ LIST_DIR="${LIST_DIR:-/var/ossec/etc/lists/malicious-ioc}"
 TARGET="$LIST_DIR/malicious-ip"
 ALLOW_FILE="${ALLOW_FILE:-/etc/wazuh-ioc/allow.txt}"   # optional: one IP per line that must never be listed
 MIN_TOTAL="${MIN_TOTAL:-5000}"
+MAX_TOTAL="${MAX_TOTAL:-150000}"   # size cap: refuse an oversized merged list (currently about 40000)
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 log() { echo "$*"; logger -t wazuh-ioc-update "$*" 2>/dev/null || true; }
 
@@ -41,6 +42,7 @@ if [ -s "$ALLOW_FILE" ]; then grep -vxFf "$ALLOW_FILE" "$tmp/clean" > "$tmp/clea
 
 total=$(wc -l < "$tmp/clean")
 if [ "$total" -lt "$MIN_TOTAL" ]; then log "ABORT: merged list has $total entries (minimum $MIN_TOTAL); list not changed"; exit 1; fi
+if [ "$total" -gt "$MAX_TOTAL" ]; then log "ABORT: merged list has $total entries (maximum $MAX_TOTAL); list not changed"; exit 1; fi
 
 awk '{print $0 ":"}' "$tmp/clean" > "$tmp/new"
 if [ -f "$TARGET" ]; then
