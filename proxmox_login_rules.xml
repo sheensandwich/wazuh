@@ -1,7 +1,11 @@
+<!-- Proxmox VE web logins. Source: /var/log/pveproxy/access.log on prx (collected via the shared agent.conf).
+     Line: ::ffff:10.0.0.50 - - [27/12/2026:12:46:27 -0800] "POST /api2/json/access/ticket HTTP/1.1" 200 693
+     10.0.0.109 renews its login ticket every 15 minutes (same request as a login), so it is excluded.
+     To exclude another IP, add it to the (?!...) alternation, e.g. (?:10\.0\.0\.109|10\.0\.0\.176). -->
 <group name="proxmox-ve,authentication_success,">
-<rule id="101040" level="15">
-<if_sid>87203</if_sid>
-<description>Proxmox VE login succeeded for $(dstuser).</description>
+<rule id="101041" level="15">
+<regex type="pcre2">^(?!::ffff:(?:10\.0\.0\.109) )\S+ - \S+ \[[^\]]+\] "POST /api2/json/access/ticket HTTP/[\d.]+" 200 </regex>
+<description>Proxmox VE web login from a source other than 10.0.0.109 (source IP is the first field of full_log).</description>
 <mitre>
 <id>T1078</id>
 </mitre>
