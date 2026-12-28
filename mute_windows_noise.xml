@@ -12,7 +12,7 @@
 <rule id="101111" level="0">
 <if_sid>92213</if_sid>
 <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Program Files \(x86\)\\+Microsoft Visual Studio\\+Installer\\+resources\\+app\\+ServiceHub\\+Services\\+Microsoft\.VisualStudio\.Setup\.Service\\+BackgroundDownload\.exe$</field>
-<field name="win.eventdata.targetFilename" type="pcre2">(?i)^C:\\+Users\\+[^\\]+\\+AppData\\+Local\\+Temp\\+[a-z0-9]{8}\.[a-z0-9]{3}\\+(?:[\w-]+\\+)?[\w.-]+\.(?:dll|exe)$</field>
+<field name="win.eventdata.targetFilename" type="pcre2">(?i)^C:\\+Users\\+[^\\]+\\+AppData\\+Local\\+Temp\\+[a-z0-9]{8}\.[a-z0-9]{3}\\+(?:[\w.@-]+\\+)*[\w.@-]+\.(?:dll|exe)$</field>
 <description>Visual Studio Installer unpacking its bootstrapper in Temp, ignored.</description>
 </rule>
 </group>
