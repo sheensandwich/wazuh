@@ -1,0 +1,7 @@
+<!-- Append to /var/ossec/etc/shared/default/agent.conf on the manager (Windows agents only) -->
+<agent_config os="Windows">
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+</agent_config>
