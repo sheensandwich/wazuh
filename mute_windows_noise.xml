@@ -1,0 +1,18 @@
+<!-- Windows Sysmon event 11 allowlist (stock 92213, level 15). Children only; original rule IDs stay untouched.
+     101110: Elgato Stream Deck unpacking its own plugin DLLs into Temp.
+     101111: Visual Studio Installer's BackgroundDownload.exe unpacking its bootstrapper into a random 8.3 Temp folder.
+     Image and target path are both pinned in each rule; a drop from any other process or path still alerts. -->
+<group name="local,">
+<rule id="101110" level="0">
+<if_sid>92213</if_sid>
+<field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Program Files\\+Elgato\\+StreamDeck\\+StreamDeck\.exe$</field>
+<field name="win.eventdata.targetFilename" type="pcre2">(?i)^C:\\+Users\\+[^\\]+\\+AppData\\+Local\\+Temp\\+[0-9a-f-]{36}\\+com\.elgato\.[\w.-]+\.sdPlugin\\+.+\.(?:dll|node)$</field>
+<description>Elgato Stream Deck unpacking its plugin libraries in Temp, ignored.</description>
+</rule>
+<rule id="101111" level="0">
+<if_sid>92213</if_sid>
+<field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Program Files \(x86\)\\+Microsoft Visual Studio\\+Installer\\+resources\\+app\\+ServiceHub\\+Services\\+Microsoft\.VisualStudio\.Setup\.Service\\+BackgroundDownload\.exe$</field>
+<field name="win.eventdata.targetFilename" type="pcre2">(?i)^C:\\+Users\\+[^\\]+\\+AppData\\+Local\\+Temp\\+[a-z0-9]{8}\.[a-z0-9]{3}\\+(?:[\w-]+\\+)?[\w.-]+\.(?:dll|exe)$</field>
+<description>Visual Studio Installer unpacking its bootstrapper in Temp, ignored.</description>
+</rule>
+</group>

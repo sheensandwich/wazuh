@@ -1,7 +1,7 @@
 <!-- Allowlist, part 3. Children only; original rule IDs stay untouched.
      101102-101106: authorized Nessus scanner 10.0.0.20 (web XSS multi, Shellshock probes, SSH PAM failures on any host, pveproxy 501 floods).
      101106 matches the first field of full_log because pveproxy logs ::ffff:10.0.0.20.
-     101107: Elgato Stream Deck app unpacking its own plugin DLLs into Temp (stock 92213). Image and target path are both pinned. -->
+     (Stream Deck moved to mute_windows_noise.xml as 101110.) -->
 <group name="local,">
 <rule id="101102" level="0">
 <if_sid>31154</if_sid>
@@ -27,11 +27,5 @@
 <if_sid>31161</if_sid>
 <regex type="pcre2">^(?:::ffff:)?10\.0\.0\.20 - </regex>
 <description>Web 501 errors from the authorized scanner 10.0.0.20, ignored.</description>
-</rule>
-<rule id="101107" level="0">
-<if_sid>92213</if_sid>
-<field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Program Files\\+Elgato\\+StreamDeck\\+StreamDeck\.exe$</field>
-<field name="win.eventdata.targetFilename" type="pcre2">(?i)^C:\\+Users\\+[^\\]+\\+AppData\\+Local\\+Temp\\+[0-9a-f-]{36}\\+com\.elgato\.[\w.-]+\.sdPlugin\\+.+\.(?:dll|node)$</field>
-<description>Elgato Stream Deck unpacking its plugin libraries in Temp, ignored.</description>
 </rule>
 </group>
