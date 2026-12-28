@@ -1,3 +1,4 @@
+<!-- /var/ossec/etc/rules/00_dns_rules.xml. Named 00_ so it loads before 01_mikrotik_rules.xml: rule 110099 matches the text "10.0.0.1" (also inside 10.0.0.103, 10.0.0.109) and would swallow these dnsmasq lines first. -->
 <group name="dns,dnsmasq,">
 <rule id="101020" level="0">
 <decoded_as>dnsmasq-query</decoded_as>
