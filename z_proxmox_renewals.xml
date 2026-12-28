@@ -1,0 +1,9 @@
+<!-- Proxmox web login 101041 from the admin PC 10.0.0.109 (ticket renewal every 15 min) drops to level 3; logins from any other IP stay at level 15.
+     Named z_ so it loads after proxmox_login_rules.xml: an if_sid parent must be loaded before its child (mute_ files load too early). -->
+<group name="proxmox-ve,authentication_success,">
+<rule id="101112" level="3">
+<if_sid>101041</if_sid>
+<regex type="pcre2">^(?:::ffff:)?10\.0\.0\.109 - </regex>
+<description>Proxmox VE web login or ticket renewal from the admin PC 10.0.0.109 (routine).</description>
+</rule>
+</group>
