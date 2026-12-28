@@ -7,20 +7,20 @@
   <rule id="101080" level="0">
     <if_sid>100011</if_sid>
     <srcip>10.0.60.60</srcip>
-    <field name="dstport">^22$</field>
+    <dstport>^22$</dstport>
     <description>Outbound SSH from ss-ag-060 (GitHub), ignored.</description>
   </rule>
 
   <!-- Telnet: never expected -->
   <rule id="101082" level="12">
     <if_sid>100011</if_sid>
-    <field name="dstport">^23$</field>
+    <dstport>^23$</dstport>
     <description>Outbound TELNET (port 23) from $(srcip) to $(dstip).</description>
     <group>telnet,firewall,</group>
   </rule>
   <rule id="101083" level="12">
     <if_sid>110099</if_sid>
-    <field name="dstport">^23$</field>
+    <dstport>^23$</dstport>
     <description>Outbound TELNET (port 23) from $(srcip) to $(dstip).</description>
     <group>telnet,firewall,</group>
   </rule>
@@ -28,13 +28,13 @@
   <!-- SSH on 22 and 28 to the internet -->
   <rule id="101084" level="8">
     <if_sid>100011</if_sid>
-    <field name="dstport">^(22|28)$</field>
+    <dstport>^22$|^28$</dstport>
     <description>Outbound SSH (port $(dstport)) from $(srcip) to $(dstip).</description>
     <group>ssh,firewall,</group>
   </rule>
   <rule id="101085" level="8">
     <if_sid>110099</if_sid>
-    <field name="dstport">^(22|28)$</field>
+    <dstport>^22$|^28$</dstport>
     <description>Outbound SSH (port $(dstport)) from $(srcip) to $(dstip).</description>
     <group>ssh,firewall,</group>
   </rule>
