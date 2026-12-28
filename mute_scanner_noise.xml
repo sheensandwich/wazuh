@@ -1,7 +1,6 @@
-<!-- Allowlist, part 3. Children only; original rule IDs stay untouched.
-     101102-101106: authorized Nessus scanner 10.0.0.20 (web XSS multi, Shellshock probes, SSH PAM failures on any host, pveproxy 501 floods).
-     101106 matches the first field of full_log because pveproxy logs ::ffff:10.0.0.20.
-     (Stream Deck moved to mute_windows_noise.xml as 101110.) -->
+<!-- Allowlist for the authorized Nessus scanner 10.0.0.20. Children only; original rule IDs stay untouched.
+     101102 XSS probes (31154), 101103/101104 Shellshock probes (31168/31169), 101105 SSH auth failures on any host (100022),
+     101106 pveproxy 501 floods (31161; matched on full_log because pveproxy logs ::ffff:10.0.0.20). Parents load earlier (ruleset, local_rules.xml). -->
 <group name="local,">
 <rule id="101102" level="0">
 <if_sid>31154</if_sid>
