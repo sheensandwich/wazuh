@@ -1,0 +1,20 @@
+<!-- /var/ossec/etc/rules/threat_intel_outbound.xml -->
+<!-- 101010 (child of 100011) never sees MikroTik lines whose text contains "10.0.0.1" (sources 10.0.0.1, .10-.19, .100-.199):
+     rule 110099 matches them first. These two rules run the same threat-IP lookup under 110201 (443) and 110099 (other ports). -->
+<group name="threat_intel,">
+
+  <rule id="101012" level="12">
+    <if_sid>110201</if_sid>
+    <list field="dstip" lookup="address_match_key">etc/lists/malicious-ioc/malicious-ip</list>
+    <description>Threat intel: internal host connected out to known-malicious IP $(dstip) from $(srcip).</description>
+    <group>ioc_match,</group>
+  </rule>
+
+  <rule id="101013" level="12">
+    <if_sid>110099</if_sid>
+    <list field="dstip" lookup="address_match_key">etc/lists/malicious-ioc/malicious-ip</list>
+    <description>Threat intel: internal host connected out to known-malicious IP $(dstip) from $(srcip).</description>
+    <group>ioc_match,</group>
+  </rule>
+
+</group>
