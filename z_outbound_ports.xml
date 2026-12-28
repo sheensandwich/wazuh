@@ -1,0 +1,42 @@
+<!-- /var/ossec/etc/rules/z_outbound_ports.xml -->
+<!-- Outbound telnet/SSH through the MikroTik. Loads after threat_intel_*.xml so a threat-list hit (101010) wins first.
+     Two parents because 110099 (text match "10.0.0.1") swallows sources 10.0.0.1/.10-.19/.100-.199; everything else is 100011. -->
+<group name="local,outbound_ports,">
+
+  <!-- Allowed: ss-ag-060 (10.0.60.60) pushing to GitHub on port 22 (all observed dsts are GitHub ranges). Must stay first. -->
+  <rule id="101080" level="0">
+    <if_sid>100011</if_sid>
+    <srcip>10.0.60.60</srcip>
+    <field name="dstport">^22$</field>
+    <description>Outbound SSH from ss-ag-060 (GitHub), ignored.</description>
+  </rule>
+
+  <!-- Telnet: never expected -->
+  <rule id="101082" level="12">
+    <if_sid>100011</if_sid>
+    <field name="dstport">^23$</field>
+    <description>Outbound TELNET (port 23) from $(srcip) to $(dstip).</description>
+    <group>telnet,firewall,</group>
+  </rule>
+  <rule id="101083" level="12">
+    <if_sid>110099</if_sid>
+    <field name="dstport">^23$</field>
+    <description>Outbound TELNET (port 23) from $(srcip) to $(dstip).</description>
+    <group>telnet,firewall,</group>
+  </rule>
+
+  <!-- SSH on 22 and 28 to the internet -->
+  <rule id="101084" level="8">
+    <if_sid>100011</if_sid>
+    <field name="dstport">^(22|28)$</field>
+    <description>Outbound SSH (port $(dstport)) from $(srcip) to $(dstip).</description>
+    <group>ssh,firewall,</group>
+  </rule>
+  <rule id="101085" level="8">
+    <if_sid>110099</if_sid>
+    <field name="dstport">^(22|28)$</field>
+    <description>Outbound SSH (port $(dstport)) from $(srcip) to $(dstip).</description>
+    <group>ssh,firewall,</group>
+  </rule>
+
+</group>
