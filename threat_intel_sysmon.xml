@@ -1,0 +1,19 @@
+<!-- /var/ossec/etc/rules/threat_intel_sysmon.xml -->
+<!-- Sysmon on Windows agents vs the threat lists. Parents are stock rules: 61650 = Sysmon event 22 (DNS query), 61605 = event 3 (network connection). -->
+<group name="threat_intel,sysmon,">
+
+  <rule id="101090" level="12">
+    <if_sid>61650</if_sid>
+    <list field="win.eventdata.queryName" lookup="match_key">etc/lists/malicious-ioc/malicious-domains</list>
+    <description>Threat intel: Sysmon DNS query for known-malicious domain $(win.eventdata.queryName) by $(win.eventdata.image).</description>
+    <group>ioc_match,</group>
+  </rule>
+
+  <rule id="101091" level="12">
+    <if_sid>61605</if_sid>
+    <list field="win.eventdata.destinationIp" lookup="address_match_key">etc/lists/malicious-ioc/malicious-ip</list>
+    <description>Threat intel: Sysmon network connection to known-malicious IP $(win.eventdata.destinationIp) by $(win.eventdata.image).</description>
+    <group>ioc_match,</group>
+  </rule>
+
+</group>
