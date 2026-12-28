@@ -1,0 +1,20 @@
+<!-- /var/ossec/etc/rules/mute_sysmon_noise.xml -->
+<!-- False positives from Sysmon file/process events on Windows agents (seen 2026-12-27). Narrow: only the exact benign patterns. -->
+<group name="local,">
+
+  <!-- PowerShell writes __PSScriptPolicyTest_<rand>.<rand>.ps1 to Temp every time it starts (execution policy check). Stock 92213 (L15) / 92205 (L9) flag it. -->
+  <rule id="101100" level="0">
+    <if_sid>92213,92205</if_sid>
+    <field name="win.eventdata.targetFilename" type="pcre2">__PSScriptPolicyTest_\w+\.\w+\.ps1$</field>
+    <description>PowerShell execution-policy test file (benign), ignored.</description>
+  </rule>
+
+  <!-- Wazuh agent SCA runs: powershell secedit /export /cfg %TEMP%/secexport.cfg. Stock 92066 flags SecEdit under SysWOW64. -->
+  <rule id="101101" level="0">
+    <if_sid>92066</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)SecEdit\.exe"? /export /cfg C:\\+Windows\\+TEMP/secexport\.cfg$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">secexport\.cfg</field>
+    <description>Wazuh SCA secedit export (benign), ignored.</description>
+  </rule>
+
+</group>
