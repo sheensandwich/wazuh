@@ -8,11 +8,11 @@
     <group>local,pam,authentication_failed,</group>
   </rule>
 
-  <!-- 8 or more of those for the same user within 3 minutes (same numbers as stock PAM rule 5551) -->
-  <rule id="101119" level="10" frequency="8" timeframe="180">
+  <!-- 4 or more of those for the same user within 3 minutes (stock PAM rule 5551 uses 8) -->
+  <rule id="101119" level="10" frequency="4" timeframe="180">
     <if_matched_sid>101118</if_matched_sid>
     <same_user />
-    <description>Linux: burst of failed desktop (lightdm) logins for user $(dstuser), 8 or more in 3 minutes</description>
+    <description>Linux: burst of failed desktop (lightdm) logins for user $(dstuser), 4 or more in 3 minutes</description>
     <group>local,pam,authentication_failures,</group>
   </rule>
 </group>
