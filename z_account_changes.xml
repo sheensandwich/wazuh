@@ -1,0 +1,18 @@
+<!-- Stock rules 5901/5902 (new group / new user) say nothing about WHICH account.
+     These children keep level 8 and put the name in the description. -->
+<group name="local,syslog,adduser,">
+  <rule id="101120" level="8">
+    <if_sid>5902</if_sid>
+    <description>Linux: new user account created: $(dstuser)</description>
+    <group>local,syslog,adduser,</group>
+    <mitre>
+      <id>T1136</id>
+    </mitre>
+  </rule>
+
+  <rule id="101121" level="8">
+    <if_sid>5901</if_sid>
+    <description>Linux: new group created: $(dstuser)</description>
+    <group>local,syslog,adduser,</group>
+  </rule>
+</group>
