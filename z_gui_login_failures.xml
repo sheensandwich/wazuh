@@ -1,0 +1,10 @@
+<!-- Local GUI (lightdm) login failures are not SSH attacks: lower than rule 100022 and name the user.
+     Child of 100022 (etc/rules/local_rules.xml), so this file must load after it (z_ prefix). -->
+<group name="local,pam,authentication_failed,">
+  <rule id="101118" level="3">
+    <if_sid>100022</if_sid>
+    <program_name>^lightdm$</program_name>
+    <description>Linux: failed login at the local desktop screen (lightdm) for user $(dstuser)</description>
+    <group>local,pam,authentication_failed,</group>
+  </rule>
+</group>
