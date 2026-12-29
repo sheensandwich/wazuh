@@ -7,4 +7,12 @@
     <description>Linux: failed login at the local desktop screen (lightdm) for user $(dstuser)</description>
     <group>local,pam,authentication_failed,</group>
   </rule>
+
+  <!-- 8 or more of those for the same user within 3 minutes (same numbers as stock PAM rule 5551) -->
+  <rule id="101119" level="10" frequency="8" timeframe="180">
+    <if_matched_sid>101118</if_matched_sid>
+    <same_user />
+    <description>Linux: burst of failed desktop (lightdm) logins for user $(dstuser), 8 or more in 3 minutes</description>
+    <group>local,pam,authentication_failures,</group>
+  </rule>
 </group>
