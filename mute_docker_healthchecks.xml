@@ -20,7 +20,7 @@
 <rule id="101115" level="0">
 <if_sid>87907</if_sid>
 <field name="docker.Actor.Attributes.name" type="pcre2">^reactive-resume-reactive_resume-1$</field>
-<field name="docker.Action" type="pcre2">^exec_start: node -e fetch\(`http://[^`/]+:\$\{process\.env\.PORT \?\? 3000\}/api/health`\)\.then\(\(r\) =&gt; \{ if \(!r\.ok\) process\.exit\(1\); \}\)\.catch\(\(\) =&gt; process\.exit\(1\)\);$</field>
+<field name="docker.Action" type="pcre2">^exec_start: node -e fetch\(`http://[^`/]+:\$\{process\.env\.PORT \?\? 3000\}/api/health`\)\.then\(\(r\) =. \{ if \(!r\.ok\) process\.exit\(1\); \}\)\.catch\(\(\) =. process\.exit\(1\)\);$</field>
 <description>Docker healthcheck (reactive-resume /api/health), ignored.</description>
 </rule>
 <rule id="101116" level="0">
