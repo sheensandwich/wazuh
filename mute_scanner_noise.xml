@@ -30,7 +30,7 @@
 <description>Web 501 errors from the authorized scanner 10.0.0.20, ignored.</description>
 </rule>
 <rule id="101130" level="0">
-<if_sid>31101,31104,31105,31120,31121,31153,31166,31167,5710,5715,5740,5762</if_sid>
+<if_sid>30305,31101,31104,31105,31106,31120,31121,31122,31153,31166,31167,31516,5710,5715,5740,5762</if_sid>
 <match>10.0.0.20</match>
 <description>Web errors, web attack probes and ssh probes from the authorized scanner 10.0.0.20, ignored.</description>
 </rule>
