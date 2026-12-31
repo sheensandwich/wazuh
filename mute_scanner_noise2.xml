@@ -34,4 +34,12 @@
 <srcip>10.0.0.20</srcip>
 <description>sshd connection resets from the authorized scanner 10.0.0.20, ignored.</description>
 </rule>
+
+  <!-- pveproxy logs the scanner as ::ffff:10.0.0.20, so srcip does not match; match the log text -->
+  <rule id="101145" level="0">
+    <if_sid>31101,31104,31105,31153</if_sid>
+    <match>10.0.0.20</match>
+    <description>Web alert from the authorized scanner 10.0.0.20 (text match), ignored.</description>
+  </rule>
+
 </group>
