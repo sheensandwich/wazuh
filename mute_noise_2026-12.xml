@@ -1,0 +1,127 @@
+<!-- Mute rules added 2026-12-30: authorized scanner 10.0.0.20, known-benign Sysmon/registry/FIM/docker noise. Level 0 children of stock rules. -->
+<group name="local,">
+
+  <!-- from mute_scanner_noise2.xml -->
+<rule id="101130" level="0">
+<if_sid>31101</if_sid>
+<srcip>10.0.0.20</srcip>
+<description>Web 400 errors from the authorized scanner 10.0.0.20, ignored.</description>
+</rule>
+<rule id="101131" level="0">
+<if_sid>31104</if_sid>
+<srcip>10.0.0.20</srcip>
+<description>Common web attack probes from the authorized scanner 10.0.0.20, ignored.</description>
+</rule>
+<rule id="101132" level="0">
+<if_sid>31105</if_sid>
+<srcip>10.0.0.20</srcip>
+<description>XSS probes from the authorized scanner 10.0.0.20, ignored.</description>
+</rule>
+<rule id="101133" level="0">
+<if_sid>31166</if_sid>
+<srcip>10.0.0.20</srcip>
+<description>Shellshock probes from the authorized scanner 10.0.0.20, ignored.</description>
+</rule>
+<rule id="101134" level="0">
+<if_sid>31167</if_sid>
+<srcip>10.0.0.20</srcip>
+<description>Shellshock probes from the authorized scanner 10.0.0.20, ignored.</description>
+</rule>
+<rule id="101135" level="0">
+<if_sid>5762</if_sid>
+<srcip>10.0.0.20</srcip>
+<description>sshd connection resets from the authorized scanner 10.0.0.20, ignored.</description>
+</rule>
+
+  <!-- pveproxy logs the scanner as ::ffff:10.0.0.20, so srcip does not match; match the log text -->
+  <rule id="101145" level="0">
+    <if_sid>31101,31104,31105,31153</if_sid>
+    <match>10.0.0.20</match>
+    <description>Web alert from the authorized scanner 10.0.0.20 (text match), ignored.</description>
+  </rule>
+
+  <!-- from mute_low_noise.xml -->
+  <rule id="101136" level="0">
+    <if_sid>31121</if_sid>
+    <match>10.0.0.20</match>
+    <description>Web 501 from the authorized scanner 10.0.0.20, ignored.</description>
+  </rule>
+
+  <rule id="101137" level="0">
+    <if_sid>5740</if_sid>
+    <match>10.0.0.20</match>
+    <description>sshd connection reset by the authorized scanner 10.0.0.20, ignored.</description>
+  </rule>
+
+  <rule id="101138" level="0">
+    <if_sid>87907</if_sid>
+    <field name="docker.Action">indeed-import.mjs</field>
+    <description>career-ops indeed-import job exec, ignored.</description>
+  </rule>
+
+  <rule id="101139" level="0">
+    <if_sid>750,751,752</if_sid>
+    <regex type="pcre2">Tcpip.Parameters.Interfaces|SharedAccess.Epoch|UserDataSvc_[0-9a-f]+|LastLogOffEndTimePerfCounter|Winlogon.VolatileUserMgrKey</regex>
+    <description>Windows registry churn (DHCP lease, firewall epoch, per-user services, logon counters), ignored.</description>
+  </rule>
+
+  <rule id="101147" level="0">
+    <if_sid>5710</if_sid>
+    <srcip>10.0.0.20</srcip>
+    <description>sshd invalid-user probe from the authorized scanner 10.0.0.20, ignored.</description>
+  </rule>
+
+  <rule id="101148" level="0">
+    <if_sid>31120</if_sid>
+    <match>10.0.0.20</match>
+    <description>Web 500 from the authorized scanner 10.0.0.20 (pveproxy), ignored.</description>
+  </rule>
+
+  <rule id="101149" level="0">
+    <if_sid>594,597,598</if_sid>
+    <regex type="pcre2">Tcpip.Parameters.Interfaces|SharedAccess.Epoch|UserDataSvc_[0-9a-f]+|Winlogon.VolatileUserMgrKey</regex>
+    <description>Windows registry key churn (DHCP, firewall epoch, per-user services, logon volatile keys), ignored.</description>
+  </rule>
+
+  <!-- from mute_critical_noise.xml -->
+  <rule id="101140" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\DayZ_x64\.exe$</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\\BEClient2\.dll$</field>
+    <description>DayZ BattlEye client dll drop, ignored.</description>
+  </rule>
+
+  <rule id="101141" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Windows\\+system32\\+cleanmgr\.exe$</field>
+    <description>Windows Disk Cleanup (cleanmgr) provider dlls, ignored.</description>
+  </rule>
+
+  <rule id="101142" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)Microsoft\.VisualStudio\.Setup\.Service\\+BackgroundDownload\.exe$</field>
+    <description>Visual Studio installer background download, ignored.</description>
+  </rule>
+
+  <rule id="101143" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\DZSALauncher\\+DZSALauncher\.exe$</field>
+    <description>DZSA launcher updater, ignored.</description>
+  </rule>
+
+  <rule id="101144" level="0">
+    <if_sid>550</if_sid>
+    <field name="syscheck.path" type="pcre2">^/etc/pve/</field>
+    <description>Proxmox /etc/pve cluster file churn, ignored.</description>
+  </rule>
+
+  <rule id="101146" level="0">
+    <if_sid>61640</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Windows\\+explorer\.exe$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^C:\\+Windows\\+System32\\+svchost\.exe$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)svchost\.exe -k DcomLaunch</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)explorer\.exe /factory,\{5BD95610-9434-43C2-886C-57852CC8A120\} -Embedding$</field>
+    <description>Explorer DCOM factory launch (Control Panel); binary signature verified valid Microsoft, ignored.</description>
+  </rule>
+
+</group>
