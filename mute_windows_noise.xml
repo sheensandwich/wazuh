@@ -2,6 +2,7 @@
      101110: Elgato Stream Deck unpacking its own plugin DLLs into Temp.
      101111: Visual Studio Installer's BackgroundDownload.exe unpacking its bootstrapper into a random 8.3 Temp folder.
      Image and target path are both pinned in each rule; a drop from any other process or path still alerts. -->
+<!-- 101131-101134 (2026-12-30): 92213 benign droppers, DayZ BattlEye, registry churn (750/751/752/594/597/598), explorer.exe DCOM launch (61640). -->
 <group name="local,">
 <rule id="101110" level="0">
 <if_sid>92213</if_sid>
@@ -14,5 +15,29 @@
 <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Program Files \(x86\)\\+Microsoft Visual Studio\\+Installer\\+resources\\+app\\+ServiceHub\\+Services\\+Microsoft\.VisualStudio\.Setup\.Service\\+BackgroundDownload\.exe$</field>
 <field name="win.eventdata.targetFilename" type="pcre2">(?i)^C:\\+Users\\+[^\\]+\\+AppData\\+Local\\+Temp\\+[a-z0-9]{8}\.[a-z0-9]{3}\\+(?:[\w.@-]+\\+)*[\w.@-]+\.(?:dll|exe)$</field>
 <description>Visual Studio Installer unpacking its bootstrapper in Temp, ignored.</description>
+</rule>
+<rule id="101131" level="0">
+<if_sid>92213</if_sid>
+<field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Windows\\+system32\\+cleanmgr\.exe$|Microsoft\.VisualStudio\.Setup\.Service\\+BackgroundDownload\.exe$|\\DZSALauncher\\+DZSALauncher\.exe$</field>
+<description>Disk Cleanup, Visual Studio installer and DZSA launcher dropping their own files, ignored.</description>
+</rule>
+<rule id="101132" level="0">
+<if_sid>92213</if_sid>
+<field name="win.eventdata.image" type="pcre2">(?i)\\DayZ_x64\.exe$</field>
+<field name="win.eventdata.targetFilename" type="pcre2">(?i)\\BEClient2\.dll$</field>
+<description>DayZ BattlEye client dll drop, ignored.</description>
+</rule>
+<rule id="101133" level="0">
+<if_sid>750,751,752,594,597,598</if_sid>
+<regex type="pcre2">Tcpip.Parameters.Interfaces|SharedAccess.Epoch|UserDataSvc_[0-9a-f]+|LastLogOffEndTimePerfCounter|Winlogon.VolatileUserMgrKey</regex>
+<description>Windows registry churn (DHCP lease, firewall epoch, per-user services, logon volatile keys), ignored.</description>
+</rule>
+<rule id="101134" level="0">
+<if_sid>61640</if_sid>
+<field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Windows\\+explorer\.exe$</field>
+<field name="win.eventdata.parentImage" type="pcre2">(?i)^C:\\+Windows\\+System32\\+svchost\.exe$</field>
+<field name="win.eventdata.parentCommandLine" type="pcre2">(?i)svchost\.exe -k DcomLaunch</field>
+<field name="win.eventdata.commandLine" type="pcre2">(?i)explorer\.exe /factory,\{5BD95610-9434-43C2-886C-57852CC8A120\} -Embedding$</field>
+<description>Explorer DCOM factory launch (Control Panel, signature verified Microsoft), ignored.</description>
 </rule>
 </group>

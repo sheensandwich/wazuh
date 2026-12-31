@@ -4,6 +4,7 @@
      101113 reactive-resume-redis-1 (redis-cli ping)         101114 homarr (wget spider check of localhost on PORT)
      101115 reactive-resume-reactive_resume-1 (node fetch /api/health)
      101116 reactive-resume-postgres-1 (pg_isready)          101117 reactive-resume-seaweedfs-1 (wget of localhost 8888) -->
+<!-- 101136 (2026-12-30): career-ops scheduled job exec (not a healthcheck), ~190 alerts a day. -->
 <group name="local,">
 <rule id="101113" level="0">
 <if_sid>87907</if_sid>
@@ -34,5 +35,11 @@
 <field name="docker.Actor.Attributes.name" type="pcre2">^reactive-resume-seaweedfs-1$</field>
 <field name="docker.Action" type="pcre2">^exec_start: wget -q -O /dev/null http://localhost:8888$</field>
 <description>Docker healthcheck (seaweedfs wget), ignored.</description>
+</rule>
+<rule id="101136" level="0">
+<if_sid>87907</if_sid>
+<field name="docker.Actor.Attributes.name" type="pcre2">^career-ops$</field>
+<field name="docker.Action" type="pcre2">^exec_start: node indeed-import\.mjs </field>
+<description>career-ops scheduled indeed-import job, ignored.</description>
 </rule>
 </group>

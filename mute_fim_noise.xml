@@ -3,6 +3,7 @@
              scan (old inode -2147483648, new 1152921500312496896, same sha256), 1456 alerts in 7 days.
      101051: CUPS rewrites its own config files.
      101052: GRUB rewrites grubenv (mtime only). -->
+<!-- 101135 (2026-12-30): Proxmox /etc/pve cluster files change constantly. -->
 <group name="syscheck,">
 <rule id="101050" level="0">
 <if_sid>550</if_sid>
@@ -18,5 +19,10 @@
 <if_sid>550</if_sid>
 <regex type="pcre2">^File '/boot/grub/grubenv' modified\nMode: [a-z]+\nChanged attributes: mtime\n</regex>
 <description>FIM: GRUB rewrote grubenv (mtime only), ignored.</description>
+</rule>
+<rule id="101135" level="0">
+<if_sid>550</if_sid>
+<regex type="pcre2">^File '/etc/pve/</regex>
+<description>FIM: Proxmox /etc/pve cluster file churn, ignored.</description>
 </rule>
 </group>
