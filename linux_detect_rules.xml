@@ -244,8 +244,57 @@
   </rule>
   -->
 
-</group>
+  <!-- ======================================================== -->
+  <!-- 10. Added 2026-12-30: persistence and tampering (auditd rules in audit-wazuh-linux.rules) -->
+  <!-- ======================================================== -->
 
-  -->
+  <!-- Kernel module loaded or removed by a logged-in user. -->
+  <rule id="100232" level="10">
+    <if_sid>80792</if_sid>
+    <field name="audit.command" type="pcre2">^(?:insmod|modprobe|rmmod)$</field>
+    <description>Linux: Kernel module loaded or removed with $(audit.command).</description>
+    <group>persistence,kernel_module,audit_command,</group>
+  </rule>
+
+  <!-- chattr -i removes the immutable flag, usually before a protected file is changed. -->
+  <rule id="100233" level="10">
+    <if_sid>80792</if_sid>
+    <field name="audit.command" type="pcre2">^chattr$</field>
+    <match type="pcre2">a\d+="-[a-zA-Z]*i</match>
+    <description>Linux: Immutable file attribute removed with chattr.</description>
+    <group>defense_evasion,audit_command,</group>
+  </rule>
+
+  <!-- Watch rules from audit-wazuh-linux.rules; the key arrives in audit.key. -->
+  <rule id="100234" level="12">
+    <if_sid>80700</if_sid>
+    <field name="audit.key" type="pcre2">^wazuh-ldpreload$</field>
+    <description>Linux: /etc/ld.so.preload written (shared-object injection).</description>
+    <group>persistence,defense_evasion,</group>
+  </rule>
+
+  <rule id="100235" level="10">
+    <if_sid>80700</if_sid>
+    <field name="audit.key" type="pcre2">^wazuh-logcfg$</field>
+    <description>Linux: syslog configuration changed ($(audit.file.name)).</description>
+    <group>log_tampering,</group>
+  </rule>
+
+  <!-- Coin miner command lines. -->
+  <rule id="100236" level="12">
+    <if_sid>80792</if_sid>
+    <match type="pcre2">stratum\+tcp|--donate-level|xmrig</match>
+    <description>Linux: Command line typical of a coin miner ($(audit.command)).</description>
+    <group>cryptominer,audit_command,</group>
+  </rule>
+
+  <!-- Stock rule 80792 alerts at level 3 for every command logged under key audit-wazuh-c. Same conditions, level 0:
+       the children above and in sections 1-8 still run, and a command none of them matches no longer alerts. -->
+  <rule id="80792" level="0" overwrite="yes">
+    <if_sid>80700</if_sid>
+    <list field="audit.key" lookup="match_key_value" check_value="command">etc/lists/audit-keys</list>
+    <description>Audit: Command: $(audit.exe).</description>
+    <group>audit_command,audit,</group>
+  </rule>
 
 </group>

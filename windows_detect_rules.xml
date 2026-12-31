@@ -1,0 +1,97 @@
+<!--
+  Windows detections added 2026-12-30 (Sysmon on the Windows agents, PowerShell script block logging).
+
+  100240-100245: LSASS access, memory dumps and code injection, from SOCFortress Wazuh-Rules 202000-sysmon_lsass_dump_injection.xml
+  (https://github.com/socfortress/Wazuh-Rules, "Created by SOCFortress. https://www.socfortress.co"), renumbered. The parent 100100
+  (SOCFortress catch-all, not installed here) was removed from the Event 1 rules. They extend stock 92900, which only knows access
+  masks 0x1010 and 0x40, and the stock remote-thread rules, which cover four target processes.
+  Level-0 children are tried first, then the others from the highest level down, so these Event 1 rules sit under the stock
+  level-0 parents that claim some process starts (92025, 92028, 92042, 92069) as well as 61603.
+  100246: Defender / AMSI tampering in PowerShell script blocks (combines SOCFortress 100535-win_powershell_rules.xml 101314, 101335-101338).
+-->
+<group name="windows,sysmon,credential_access,">
+
+
+  <!-- Full or injection-level access to LSASS. Excluded, by exact path: security products in
+       Program Files (as stock rule 92900 does), Sysmon itself (C:\Windows\Sysmon64.exe, which
+       opens LSASS to log it) and the Windows processes that start and serve LSASS (wininit.exe,
+       csrss.exe in System32). -->
+  <rule id="100240" level="14">
+    <if_group>sysmon_event_10</if_group>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <field name="win.eventdata.grantedAccess" type="pcre2">(?i)^0x1f[0-9a-f]{4}$</field>
+    <field name="win.eventdata.sourceImage" type="pcre2" negate="yes">(?i)^C:\\\\(Program Files|Windows\\\\Sysmon(64)?\.exe$|Windows\\\\System32\\\\(wininit|csrss)\.exe$)</field>
+    <description>LSASS opened with full access by $(win.eventdata.sourceImage), possible credential dump</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <options>no_full_log</options>
+  </rule>
+
+  <!-- Script hosts and rundll32 have no reason to touch LSASS, whatever the mask. -->
+  <rule id="100241" level="14">
+    <if_group>sysmon_event_10</if_group>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <field name="win.eventdata.sourceImage" type="pcre2">(?i)\\(rundll32|regsvr32|mshta|wscript|cscript|cmd)\.exe$</field>
+    <description>LSASS accessed by $(win.eventdata.sourceImage), possible credential dump</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100242" level="14">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)comsvcs(\.dll)?.*minidump</field>
+    <description>Memory dump through comsvcs.dll, possible credential dump: $(win.eventdata.commandLine)</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <options>no_full_log</options>
+  </rule>
+
+  <!-- A memory dump written by anything but Windows Error Reporting. -->
+  <rule id="100243" level="12">
+    <if_group>sysmon_event_11</if_group>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\.dmp$</field>
+    <field name="win.eventdata.image" type="pcre2" negate="yes">(?i)\\(werfault|wermgr)\.exe$</field>
+    <description>Memory dump file $(win.eventdata.targetFilename) written by $(win.eventdata.image)</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100244" level="12">
+    <if_sid>61603, 92025, 92028, 92042, 92069</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)mavinject(\.exe)?.*/injectrunning</field>
+    <description>DLL injection through mavinject.exe: $(win.eventdata.commandLine)</description>
+    <mitre>
+      <id>T1218.013</id>
+    </mitre>
+    <options>no_full_log</options>
+  </rule>
+
+  <!-- Remote threads, beyond the four targets the stock rules cover. -->
+  <rule id="100245" level="12">
+    <if_group>sysmon_event8</if_group>
+    <field name="win.eventdata.sourceImage" type="pcre2" negate="yes">(?i)\\(dwm|csrss|wininit|services|smss)\.exe$</field>
+    <description>Remote thread created by $(win.eventdata.sourceImage) in $(win.eventdata.targetImage), possible code injection</description>
+    <mitre>
+      <id>T1055</id>
+    </mitre>
+    <options>no_full_log</options>
+  </rule>
+
+  <!-- Defender switched off or given exclusions, AMSI bypass, Defender folder removal. Parent 91802 = PowerShell/Operational script blocks. -->
+  <rule id="100246" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)DisableRealtimeMonitoring|Set-MpPreference.*(Disable|PUAProtection|CloudBlockLevel)|(Add|Set)-MpPreference.*-exclusion|AmsiBypass|amsiInitFailed|rmdir.*Microsoft\\Windows Defender</field>
+    <description>Powershell script: Defender tampering or AMSI bypass detected</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <options>no_full_log</options>
+  </rule>
+
+</group>

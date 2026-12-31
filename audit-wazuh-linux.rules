@@ -1,0 +1,11 @@
+## Wazuh Linux detections. Loaded by the AWX playbook enable-auditd-wazuh.yml into /etc/audit/rules.d/wazuh.rules.
+## Keep this file and the copy inside that playbook identical.
+##
+## Commands run by logged-in users (auid 1000 or higher; services, cron and boot are skipped). The key
+## audit-wazuh-c is mapped to "command" in the Wazuh list etc/lists/audit-keys, which makes rule 80792 fire.
+-a always,exit -F arch=b64 -S execve -F auid>=1000 -F auid!=4294967295 -k audit-wazuh-c
+-a always,exit -F arch=b32 -S execve -F auid>=1000 -F auid!=4294967295 -k audit-wazuh-c
+## Shared-object injection and syslog tampering (Wazuh rules 100234 and 100235).
+-w /etc/ld.so.preload -p wa -k wazuh-ldpreload
+-w /etc/rsyslog.conf -p wa -k wazuh-logcfg
+-w /etc/rsyslog.d -p wa -k wazuh-logcfg
