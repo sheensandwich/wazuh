@@ -54,4 +54,19 @@
 <if_sid>23502,23508</if_sid>
 <description>Vulnerability detector status notice (CVE solved or awaiting analysis), ignored.</description>
 </rule>
+<!-- 101139/101140 (2026-12-31): same as 101072/101073 for the two vulnerability-detector severities not lowered yet (Low 23503 was level 5, Critical 23506 was level 13). Nessus is the vulnerability source of record. -->
+<rule id="101139" level="3">
+<if_sid>23503</if_sid>
+<field name="vulnerability.status">^Active$</field>
+<options>no_full_log</options>
+<description>$(vulnerability.cve) affects $(vulnerability.package.name)</description>
+<group>vulnerability-detector,</group>
+</rule>
+<rule id="101140" level="3">
+<if_sid>23506</if_sid>
+<field name="vulnerability.status">^Active$</field>
+<options>no_full_log</options>
+<description>$(vulnerability.cve) affects $(vulnerability.package.name)</description>
+<group>vulnerability-detector,</group>
+</rule>
 </group>
