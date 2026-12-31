@@ -25,4 +25,10 @@
 <regex type="pcre2">^File '/etc/pve/</regex>
 <description>FIM: Proxmox /etc/pve cluster file churn, ignored.</description>
 </rule>
+<!-- 101138 (2026-12-31): update-grub and ldconfig rewrite these after every kernel or package update. -->
+<rule id="101138" level="0">
+<if_sid>550</if_sid>
+<regex type="pcre2">^File '(?:/boot/grub/grub\.cfg|/etc/ld\.so\.cache)' modified</regex>
+<description>FIM: grub.cfg or ld.so.cache rewritten by a package update, ignored.</description>
+</rule>
 </group>

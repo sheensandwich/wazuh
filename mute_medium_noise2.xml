@@ -49,4 +49,9 @@
 <description>$(vulnerability.cve) affects $(vulnerability.package.name)</description>
 <group>vulnerability-detector,</group>
 </rule>
+<!-- 101137 (2026-12-31): vulnerability-detector "CVE solved" (23502) and "CVE awaiting analysis" (23508) are level 3 status notices, ~5400 a day after a feed update. -->
+<rule id="101137" level="0">
+<if_sid>23502,23508</if_sid>
+<description>Vulnerability detector status notice (CVE solved or awaiting analysis), ignored.</description>
+</rule>
 </group>
