@@ -25,4 +25,22 @@
     <description>Windows registry churn (DHCP lease, firewall epoch, per-user services, logon counters), ignored.</description>
   </rule>
 
+  <rule id="101147" level="0">
+    <if_sid>5710</if_sid>
+    <srcip>10.0.0.20</srcip>
+    <description>sshd invalid-user probe from the authorized scanner 10.0.0.20, ignored.</description>
+  </rule>
+
+  <rule id="101148" level="0">
+    <if_sid>31120</if_sid>
+    <match>10.0.0.20</match>
+    <description>Web 500 from the authorized scanner 10.0.0.20 (pveproxy), ignored.</description>
+  </rule>
+
+  <rule id="101149" level="0">
+    <if_sid>594,597,598</if_sid>
+    <regex type="pcre2">Tcpip.Parameters.Interfaces|SharedAccess.Epoch|UserDataSvc_[0-9a-f]+|Winlogon.VolatileUserMgrKey</regex>
+    <description>Windows registry key churn (DHCP, firewall epoch, per-user services, logon volatile keys), ignored.</description>
+  </rule>
+
 </group>
