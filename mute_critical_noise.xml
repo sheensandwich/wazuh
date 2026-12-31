@@ -32,4 +32,13 @@
     <description>Proxmox /etc/pve cluster file churn, ignored.</description>
   </rule>
 
+  <rule id="101146" level="0">
+    <if_sid>61640</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Windows\\+explorer\.exe$</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^C:\\+Windows\\+System32\\+svchost\.exe$</field>
+    <field name="win.eventdata.parentCommandLine" type="pcre2">(?i)svchost\.exe -k DcomLaunch</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)explorer\.exe /factory,\{5BD95610-9434-43C2-886C-57852CC8A120\} -Embedding$</field>
+    <description>Explorer DCOM factory launch (Control Panel); binary signature verified valid Microsoft, ignored.</description>
+  </rule>
+
 </group>
