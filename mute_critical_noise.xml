@@ -1,0 +1,35 @@
+<!-- Known-benign critical/medium noise, 2026-12-30. Level 0 children of stock rules, narrow matches only. -->
+<group name="local,">
+
+  <rule id="101140" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\DayZ_x64\.exe$</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\\BEClient2\.dll$</field>
+    <description>DayZ BattlEye client dll drop, ignored.</description>
+  </rule>
+
+  <rule id="101141" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:\\+Windows\\+system32\\+cleanmgr\.exe$</field>
+    <description>Windows Disk Cleanup (cleanmgr) provider dlls, ignored.</description>
+  </rule>
+
+  <rule id="101142" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)Microsoft\.VisualStudio\.Setup\.Service\\+BackgroundDownload\.exe$</field>
+    <description>Visual Studio installer background download, ignored.</description>
+  </rule>
+
+  <rule id="101143" level="0">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\DZSALauncher\\+DZSALauncher\.exe$</field>
+    <description>DZSA launcher updater, ignored.</description>
+  </rule>
+
+  <rule id="101144" level="0">
+    <if_sid>550</if_sid>
+    <field name="syscheck.path" type="pcre2">^/etc/pve/</field>
+    <description>Proxmox /etc/pve cluster file churn, ignored.</description>
+  </rule>
+
+</group>
