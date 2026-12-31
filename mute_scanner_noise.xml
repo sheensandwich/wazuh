@@ -2,7 +2,7 @@
      101102 XSS probes (31154), 101103/101104 Shellshock probes (31168/31169), 101105 SSH auth failures on any host (100022),
      101106 pveproxy 501 floods (31161; matched on full_log because pveproxy logs ::ffff:10.0.0.20). Parents load earlier (ruleset, local_rules.xml). -->
 <!-- 101130 (2026-12-30): one rule for the remaining web 400/500/501, attack-probe, frequency, Shellshock and sshd probe alerts. Matched on log text
-     because pveproxy logs ::ffff:10.0.0.20. 31101/31104/31105/31120/31121/31153/31166/31167 web, 5710/5740/5762 sshd. -->
+     because pveproxy logs ::ffff:10.0.0.20. 31101/31104/31105/31120/31121/31153/31166/31167 web, 5710/5715/5740/5762 sshd (5715 = the scanner's own successful ssh logins). -->
 <group name="local,">
 <rule id="101102" level="0">
 <if_sid>31154</if_sid>
@@ -30,7 +30,7 @@
 <description>Web 501 errors from the authorized scanner 10.0.0.20, ignored.</description>
 </rule>
 <rule id="101130" level="0">
-<if_sid>31101,31104,31105,31120,31121,31153,31166,31167,5710,5740,5762</if_sid>
+<if_sid>31101,31104,31105,31120,31121,31153,31166,31167,5710,5715,5740,5762</if_sid>
 <match>10.0.0.20</match>
 <description>Web errors, web attack probes and ssh probes from the authorized scanner 10.0.0.20, ignored.</description>
 </rule>
